@@ -6,6 +6,7 @@ public final class GridRoutes {
     // Count paths moving only right or down. Null or empty grids have no paths.
     public static BigInteger count(String[] grid) {
         if (grid == null || grid.length == 0) return BigInteger.ZERO;
+        if (grid[0] == null) throw new IllegalArgumentException("Null row");
         int cols = grid[0].length();
         for (String row : grid) {
             if (row == null || row.length() != cols) throw new IllegalArgumentException("Ragged grid");

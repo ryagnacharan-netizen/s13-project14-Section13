@@ -26,6 +26,17 @@ public final class Main {
         check(GridRoutes.count(new String[]{"#"}).equals(BigInteger.ZERO), "blocked grid");
         check(GridRoutes.count(new String[]{"."}).equals(BigInteger.ONE), "single grid");
         check(GridRoutes.count(new String[0]).equals(BigInteger.ZERO), "empty grid");
+        check(GridRoutes.count(new String[]{"..",".."}).equals(BigInteger.valueOf(2)), "two grid paths");
+        check(GridRoutes.count(new String[]{"#.",".."}).equals(BigInteger.ZERO), "blocked start");
+        check(GridRoutes.count(new String[]{"..",".#"}).equals(BigInteger.ZERO), "blocked destination");
+        check(GridRoutes.count(new String[]{"...."}).equals(BigInteger.ONE), "single row");
+        check(GridRoutes.count(new String[]{".",".","."}).equals(BigInteger.ONE), "single column");
+        boolean raggedRejected = false;
+        try { GridRoutes.count(new String[]{"..","."}); } catch (IllegalArgumentException e) { raggedRejected = true; }
+        check(raggedRejected, "ragged grid");
+        boolean nullRowRejected = false;
+        try { GridRoutes.count(new String[]{null}); } catch (IllegalArgumentException e) { nullRowRejected = true; }
+        check(nullRowRejected, "null grid row");
         check(Arrays.equals(PassengerLoad.calculate(6, new int[][]{{0,2,12},{1,4,8},{3,5,15}}), new long[]{12,20,20,23,23,15}), "passenger example");
         check(Arrays.equals(PassengerLoad.calculate(3, new int[0][]), new long[3]), "empty groups");
         check(PassengerLoad.calculate(1, new int[][]{{0,0,Integer.MAX_VALUE},{0,0,Integer.MAX_VALUE}})[0] == 4294967294L, "large load");
