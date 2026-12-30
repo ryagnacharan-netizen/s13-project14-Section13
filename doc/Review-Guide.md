@@ -70,3 +70,26 @@ The boarding and passenger slow methods perform quadratic work when both input d
 ## Possible extensions
 
 Add a next-departure lookup using a lower bound on sorted departure times, and allow users to load route data from a file.
+
+## Walkthrough for the architecture review
+
+### Passenger load example
+
+1. Main calls PassengerLoad.calculate with 6 stops and groups [0,2,12], [1,4,8] and [3,5,15].
+2. PassengerLoad validates each group, adds its passenger count at the first stop and subtracts it immediately after the last occupied stop.
+3. A running sum converts the difference array into [12,20,20,23,23,15].
+4. PassengerLoad returns the array to Main, which prints it and checks it against the expected result during tests.
+
+### Module relationships
+
+Main controls the demonstration and calls each planning module directly. The planning modules return values without reading from the console. OperatingHours calls TripPlanner.copyWindows to validate and copy interval inputs before sorting them. This protects the original input from modification.
+
+    Main -> BoardingCounts -> count summary
+    Main -> GridRoutes -> path count
+    Main -> PassengerLoad -> load array
+    Main -> TripPlanner -> trip count
+    Main -> DepotPlanner -> minimum gap
+    Main -> OperatingHours -> TripPlanner.copyWindows -> merged windows
+    Main -> Benchmarks -> operation counts
+
+For the demo, change the boarding seed in Main.demo, run the program again and explain why the boarding results can change while the fixed examples remain the same.
