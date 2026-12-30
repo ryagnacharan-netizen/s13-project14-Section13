@@ -40,6 +40,17 @@ public final class Main {
         check(Arrays.equals(PassengerLoad.calculate(6, new int[][]{{0,2,12},{1,4,8},{3,5,15}}), new long[]{12,20,20,23,23,15}), "passenger example");
         check(Arrays.equals(PassengerLoad.calculate(3, new int[0][]), new long[3]), "empty groups");
         check(PassengerLoad.calculate(1, new int[][]{{0,0,Integer.MAX_VALUE},{0,0,Integer.MAX_VALUE}})[0] == 4294967294L, "large load");
+        check(Arrays.equals(PassengerLoad.calculate(0, new int[0][]), new long[0]), "zero stops");
+        check(Arrays.equals(PassengerLoad.calculate(3, new int[][]{{1,1,7}}), new long[]{0,7,0}), "single stop group");
+        check(Arrays.equals(PassengerLoad.calculate(4, new int[][]{{0,1,4},{2,3,6}}), new long[]{4,4,6,6}), "adjacent groups");
+        check(Arrays.equals(PassengerLoad.calculate(3, new int[][]{{0,2,2},{0,2,3}}), new long[]{5,5,5}), "overlapping groups");
+        check(Arrays.equals(PassengerLoad.calculate(2, new int[][]{{0,1,0}}), new long[]{0,0}), "zero passengers");
+        boolean rangeRejected = false;
+        try { PassengerLoad.calculate(2, new int[][]{{0,2,1}}); } catch (IllegalArgumentException e) { rangeRejected = true; }
+        check(rangeRejected, "out of range group");
+        boolean negativeLoadRejected = false;
+        try { PassengerLoad.calculate(2, new int[][]{{0,1,-1}}); } catch (IllegalArgumentException e) { negativeLoadRejected = true; }
+        check(negativeLoadRejected, "negative passengers");
         check(TripPlanner.maximumTrips(new int[][]{{0,40},{30,70},{45,90},{95,130},{70,100}}) == 3, "trip example");
         check(TripPlanner.maximumTrips(new int[][]{{0,1},{1,2}}) == 2, "touching trips");
         check(TripPlanner.maximumTrips(new int[0][]) == 0, "empty trips");
