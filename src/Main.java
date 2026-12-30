@@ -12,6 +12,16 @@ public final class Main {
         check(Arrays.equals(BoardingCounts.busiest(new int[]{5,2,5,9,2,5,1}, 10), new int[]{5,3,4}), "boarding example");
         check(Arrays.equals(BoardingCounts.busiest(new int[0], 0), new int[]{-1,0,0}), "empty boarding");
         check(Arrays.equals(BoardingCounts.busiest(new int[]{2,1}, 3), new int[]{1,1,2}), "tie");
+        check(Arrays.equals(BoardingCounts.busiest(new int[]{4,4,4}, 6), new int[]{4,3,1}), "same stop repeated");
+        check(Arrays.equals(BoardingCounts.busiest(new int[]{0}, 1), new int[]{0,1,1}), "single stop");
+        check(Arrays.equals(BoardingCounts.busiest(new int[]{3,3,1,1}, 5), new int[]{1,2,2}), "tied counts choose lowest ID");
+        check(Arrays.equals(BoardingCounts.busiest(new int[0], 5), new int[]{-1,0,0}), "unused stops");
+        boolean negativeRejected = false;
+        try { BoardingCounts.busiest(new int[]{-1}, 2); } catch (IllegalArgumentException e) { negativeRejected = true; }
+        check(negativeRejected, "negative stop ID");
+        boolean countRejected = false;
+        try { BoardingCounts.busiest(new int[0], -1); } catch (IllegalArgumentException e) { countRejected = true; }
+        check(countRejected, "negative stop count");
         check(GridRoutes.count(new String[]{"....",".#..","...#","#..."}).equals(BigInteger.valueOf(3)), "grid example");
         check(GridRoutes.count(new String[]{"#"}).equals(BigInteger.ZERO), "blocked grid");
         check(GridRoutes.count(new String[]{"."}).equals(BigInteger.ONE), "single grid");
