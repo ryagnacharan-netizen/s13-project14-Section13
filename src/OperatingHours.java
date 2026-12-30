@@ -1,3 +1,4 @@
+// CO5 - Sorting and interval merging; CO6 - ArrayList usage
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;

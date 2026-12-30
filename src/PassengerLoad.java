@@ -1,3 +1,4 @@
+// CO3 - Difference arrays and prefix sums; CO6 - Array usage
 public final class PassengerLoad {
     private PassengerLoad() {}
 
